@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seleccionar Escuderías</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg px-4">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <img src="logo.png" alt="Logo" height="40" class="me-2" />
+      <span class="text-uppercase">Simulador F1</span>
+    </a>
+  </nav>
+
+  <div class="container mt-5 text-center">
+    <h1 class="main-title mb-4">Selecciona tu Escudería</h1>
+    <div class="row">
+      <!-- Piloto 1 -->
+      <div class="col-md-6 mb-5">
+        <h3>Piloto 1</h3>
+        <p class="instruction">Escriba su apellido</p>
+        <input type="text" id="apellido1" class="form-control text-center my-2" placeholder="Apellido del piloto 1" />
+        <p class="instruction">Ingrese su número</p>
+        <input type="number" id="apellido1-num" class="form-control text-center my-2" placeholder="Número del piloto 1" />
+        <p class="instruction">Escoja la Escudería a la que representa</p>
+        <div class="team-grid" id="teams1"></div>
+        <button class="btn btn-f1 mt-3" id="btn1">Listo</button>
+      </div>
+
+      <!-- Piloto 2 -->
+      <div class="col-md-6 mb-5">
+        <h3>Piloto 2</h3>
+        <p class="instruction">Escriba su apellido</p>
+        <input type="text" id="apellido2" class="form-control text-center my-2" placeholder="Apellido del piloto 2" />
+        <p class="instruction">Ingrese su número</p>
+        <input type="number" id="apellido2-num" class="form-control text-center my-2" placeholder="Número del piloto 2" />
+        <p class="instruction">Escoja la Escudería a la que representa</p>
+        <div class="team-grid" id="teams2"></div>
+        <button class="btn btn-f1 mt-3" id="btn2">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Bar -->
+  <div id="loadingBar" class="loading-bar-container d-none">
+    <div class="loading-bar"></div>
+  </div>
+
+<!-- Firebase v8 (UMD totalmente funcional sin módulos) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script src="main.js"></script>
+
+
+</body>
+</html>

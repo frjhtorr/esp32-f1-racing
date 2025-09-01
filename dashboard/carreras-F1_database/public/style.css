@@ -1,0 +1,353 @@
+
+:root {
+  --ferrari: #dc0000;
+  --mercedes: #00d2be;
+  --redbull: #1e41ff;
+  --mclaren: #ff8700;
+  --alpine: #0090ff;
+  --astonmartin: #006f62;
+  --williams: #005aff;
+  --alphatauri: #2b4562;
+}
+
+body {
+  background-color: #0d0d11;
+  color: #ffffff;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.navbar {
+  background-color: #1a1a1a;
+  border-bottom: 2px solid #ff0000;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: #ff0000 !important;
+  font-size: 1.4rem;
+}
+
+.navbar-brand img {
+  max-height: 40px;
+}
+
+.btn-f1 {
+  background-color: #ff0000;
+  color: white;
+  border-radius: 999px;
+  font-weight: bold;
+  padding: 0.6rem 2rem;
+  border: none;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease;
+}
+
+.btn-f1:hover {
+  background-color: #cc0000;
+}
+
+.btn-f1.ready {
+  background-color: #28a745 !important;
+}
+
+.main-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #c0c0c0;
+}
+
+.instruction {
+  color: #c0c0c0;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  justify-items: center;
+  margin-top: 20px;
+}
+
+.team-card {
+  width: 90px;
+  height: 90px;
+  background-color: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s ease;
+  padding: 10px;
+  box-shadow: 0 2px 5px rgba(255, 0, 0, 0.1);
+}
+
+.team-card:hover {
+  transform: scale(1.05);
+}
+
+.team-card.selected {
+  border: 4px solid #ff0000;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+  background-color: #ffffff;
+}
+
+.team-card img {
+  max-width: 90%;
+  max-height: 70%;
+}
+
+.loading-bar-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #fff,
+    #fff 10px,
+    #000 10px,
+    #000 20px
+  );
+  animation: move-stripes 2s linear forwards;
+  z-index: 1000;
+}
+
+@keyframes move-stripes {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(0); }
+}
+
+/* Luces tipo semáforo */
+.lights-container .light {
+  width: 40px;
+  height: 40px;
+  background-color: #555;
+  border-radius: 50%;
+  box-shadow: inset 0 0 10px #000;
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.lights-container .light.on {
+  background-color: red;
+  box-shadow: 0 0 20px 5px red;
+}
+
+/* Estilo de tarjeta del piloto */
+.driver-card {
+  background-color: #1a1a1a;
+  border-radius: 12px;
+  padding: 8px 10px;
+  color: white;
+  font-size: 0.85rem;
+  text-align: center;
+  min-height: auto;
+  font-family: 'Orbitron', sans-serif;
+  box-shadow: 0 0 10px rgba(255,0,0,0.2);
+}
+
+.team-logo {
+  width: 80px;
+  height: 80px;
+  background-color: white;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #ff0000;
+}
+
+.team-logo img {
+  max-width: 70%;
+  max-height: 70%;
+}
+
+.team-name {
+  font-size: 1.2rem;
+  color: #c0c0c0;
+  margin-bottom: 0.3rem;
+}
+
+.driver-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+}
+
+.driver-tag {
+  font-size: 0.85rem;
+  color: #ff0000;
+}
+
+.driver-tag .number {
+  color: #ccc;
+}
+
+.vs-text {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #ff0000;
+}
+
+/* Contenedor general */
+.driver-wrapper {
+  border: 2px solid #ff0000;
+  border-radius: 20px;
+  background-color: #111;
+  margin: auto;
+  max-width: 1000px;
+  padding: 15px;
+}
+
+/* Tarjeta piloto */
+.driver-card {
+  border-radius: 12px;
+  padding: 10px 15px;
+  margin: 5px 0;
+  color: white;
+  font-size: 0.95rem;
+}
+
+/* Fondo específico por escudería */
+.team-mclaren {
+  background-color: var(--mclaren);
+}
+.team-redbull {
+  background-color: var(--redbull);
+}
+.team-ferrari {
+  background-color: var(--ferrari);
+}
+.team-mercedes {
+  background-color: var(--mercedes);
+}
+.team-alpine {
+  background-color: var(--alpine);
+}
+.team-astonmartin {
+  background-color: var(--astonmartin);
+}
+.team-williams {
+  background-color: var(--williams);
+}
+.team-alphatauri {
+  background-color: var(--alphatauri);
+}
+
+
+.team-logo-sm {
+  width: 34px;
+  height: 34px;
+  background-color: white;
+  border-radius: 50%;
+  border: 3px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.team-logo-sm img {
+  max-width: 65%;
+  max-height: 65%;
+}
+
+/* Texto */
+.team-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.driver-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+.driver-tag {
+  font-size: 1rem;
+  color: #eee;
+}
+.driver-tag .code {
+  color: #000;
+  font-weight: bold;
+}
+.driver-tag .number {
+  color: #ddd;
+}
+
+/* Luces */
+.lights-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+.lights-container .light {
+  width: 40px;
+  height: 40px;
+  background-color: #444;
+  border-radius: 50%;
+  box-shadow: inset 0 0 10px #000;
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+.lights-container .light.on {
+  background-color: red;
+  box-shadow: 0 0 15px 5px red;
+}
+
+.laps-selector-container h4 {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.btn-nav {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.6rem;
+  cursor: pointer;
+  padding: 5px 10px;
+  transition: color 0.2s;
+}
+
+.btn-nav:hover {
+  color: #ff0000;
+}
+
+.lap-display {
+  font-size: 1.4rem;
+  background-color: #222;
+  color: #fff;
+  border-radius: 8px;
+  border: 2px solid #ff0000;
+  min-width: 60px;
+}
+
+.lap-option {
+  font-size: 1.2rem;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background-color: #222;
+  color: #fff;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lap-option:hover {
+  border-color: #ff0000;
+}
+
+.lap-option.selected {
+  background-color: #ff0000;
+  font-weight: bold;
+  border: 2px solid white;
+}

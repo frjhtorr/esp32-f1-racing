@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ganador</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #0d0d11;
+      color: white;
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    h1 {
+      margin-bottom: 1rem;
+    }
+
+    .podium {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 2rem;
+      height: 200px;
+      margin-bottom: 2rem;
+    }
+
+    .podium div {
+      background-color: #222;
+      padding: 1rem;
+      width: 100px;
+      color: white;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .first {
+      height: 160px;
+      background-color: gold;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .second {
+      height: 120px;
+      background-color: silver;
+      color: #000;
+    }
+
+    .button {
+      background-color: #ff0000;
+      border: none;
+      padding: 1rem 2rem;
+      color: white;
+      font-size: 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .button:hover {
+      background-color: #cc0000;
+    }
+  </style>
+</head>
+<body>
+  <h1>🏁 ¡Carrera Finalizada!</h1>
+  <div class="podium" id="podio">
+    <!-- Se llenará dinámicamente -->
+  </div>
+  <div id="resultado"></div>
+  <button class="button" onclick="reiniciarCarrera()">🔄 Reiniciar Carrera</button>
+
+  <!-- Firebase CDN -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBtFlRCCtZ9u-oRF_HXDYSNwFmLLE5kFpo",
+      authDomain: "carreras-f1.firebaseapp.com",
+      projectId: "carreras-f1",
+      storageBucket: "carreras-f1.appspot.com",
+      messagingSenderId: "139108659283",
+      appId: "1:139108659283:web:80ec0d2ce1d988681716a6",
+      databaseURL: "https://carreras-f1-default-rtdb.firebaseio.com/"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    async function mostrarGanador() {
+      db.ref("carrera_actual/estado").set("terminada");
+
+  const estadoSnap = await db.ref("carrera_actual/fin").once("value");
+  const finManual = estadoSnap.val();
+
+  const snapshot = await db.ref("carrera_actual/pilotos").once("value");
+  const pilotos = snapshot.val();
+
+  // Si carrera_actual/fin es "Y", Piloto1 es el ganador
+  if (finManual === "Y") {
+    const primero = pilotos.piloto1;
+    const segundo = pilotos.piloto2;
+
+    document.getElementById("podio").innerHTML = `
+      <div class="second">${segundo.codigo}<br>${segundo.tiempo_carrera || "-"}s</div>
+      <div class="first">${primero.codigo}<br>${primero.tiempo_carrera || "-"}s</div>
+    `;
+
+    document.getElementById("resultado").innerHTML = `
+      <h2>Ganador: <span style="color: #00ff00">${primero.apellido}</span> (Fin manual)</h2>
+    `;
+    return;
+  }
+
+  // ... Si no hay fin manual, sigue la lógica normal
+  const tiempo1 = pilotos.piloto1.tiempo_carrera;
+  const tiempo2 = pilotos.piloto2.tiempo_carrera;
+
+  let primero = "";
+  let segundo = "";
+
+  if (tiempo1 < tiempo2) {
+    primero = pilotos.piloto1;
+    segundo = pilotos.piloto2;
+  } else if (tiempo2 < tiempo1) {
+    primero = pilotos.piloto2;
+    segundo = pilotos.piloto1;
+  } else {
+    // empate
+    primero = pilotos.piloto1;
+    segundo = pilotos.piloto2;
+  }
+
+  document.getElementById("podio").innerHTML = `
+    <div class="second">${segundo.codigo}<br>${segundo.tiempo_carrera}s</div>
+    <div class="first">${primero.codigo}<br>${primero.tiempo_carrera}s</div>
+  `;
+
+  document.getElementById("resultado").innerHTML = `
+    <h2>Ganador: <span style="color: #00ff00">${primero.apellido}</span></h2>
+  `;
+}
+
+
+    async function reiniciarCarrera() {
+  const vueltasSnap = await db.ref("carrera_actual/vueltas").once("value");
+  const vueltas = vueltasSnap.val();
+
+  const updates = {};
+
+  // 🧹 Limpiar vueltas 2 en adelante solo si existen
+  if (vueltas) {
+    const keys = Object.keys(vueltas);
+    for (const key of keys) {
+      const index = parseInt(key);
+      if (!isNaN(index) && index >= 2) {
+        updates[`carrera_actual/vueltas/${index}`] = null;
+      }
+    }
+  }
+
+  // 🧽 Limpiar sectores y total de vuelta 1 para ambos pilotos
+  updates[`carrera_actual/vueltas/1/Piloto1`] = {
+    sector1: null,
+    sector2: null,
+    sector3: null,
+    total: null
+  };
+  updates[`carrera_actual/vueltas/1/Piloto2`] = {
+    sector1: null,
+    sector2: null,
+    sector3: null,
+    total: null
+  };
+
+  // 🔄 Encera tiempo_carrera, inicio y vueltasCompletadas
+  updates["carrera_actual/pilotos/piloto1/tiempo_carrera"] = "";
+  updates["carrera_actual/pilotos/piloto2/tiempo_carrera"] = "";
+  updates["carrera_actual/inicio"] = "";
+  updates["carrera_actual/vueltasCompletadas"] = 0;
+
+  // 🧯 Borrar el campo 'fin'
+  updates["carrera_actual/fin"] = null;
+
+  await db.ref().update(updates);
+
+  alert("✅ Carrera reiniciada");
+  window.location.href = "index.html";
+}
+
+
+
+    mostrarGanador();
+  </script>
+</body>
+</html>
