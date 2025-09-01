@@ -111,5 +111,5 @@ F1/
 ## 👨‍💻 Autores  
 Proyecto desarrollado como parte de **Sistemas Embebidos & IoT – ESPOL**.  
 **Desarrollador:** 
-Arturo Carrera
-Freddy Torres  
+- Arturo Carrera
+- Freddy Torres  
