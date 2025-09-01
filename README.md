@@ -39,7 +39,7 @@ La arquitectura es modular:
 - Buzzer + LEDs (luces de salida y alertas)  
 
 ### Software  
-- [Arduino IDE / PlatformIO](https://docs.platformio.org/en/latest/) con soporte para ESP32  
+- [PlatformIO](https://docs.platformio.org/en/latest/) con soporte para ESP32  
 - [Firebase ESP Client](https://github.com/mobizt/Firebase-ESP-Client)  
 - Proyecto en **Firebase Realtime Database**  
 - HTML, CSS y JavaScript (para el dashboard, recomendado Firebase Hosting)  
@@ -49,7 +49,7 @@ La arquitectura es modular:
 ## ⚙️ Instalación  
 Clonar el repositorio:  
 ```bash
-git clone https://github.com/<tu-usuario>/esp32-f1-racing.git
+git clone https://github.com/frjhtorr/esp32-f1-racing.git
 cd esp32-f1-racing
 ```
 
@@ -110,4 +110,6 @@ F1/
 
 ## 👨‍💻 Autores  
 Proyecto desarrollado como parte de **Sistemas Embebidos & IoT – ESPOL**.  
-**Desarrollador principal:** Freddy Torres  
+**Desarrollador:** 
+Arturo Carrera
+Freddy Torres  
